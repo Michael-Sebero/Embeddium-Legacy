@@ -1,0 +1,266 @@
+# Upstream terminology; descriptions retain Minecraft 1.12.2-specific behavior where needed.
+# Celeritas Extra - 简体中文翻译
+# 基于 Embeddium Extra 的翻译
+
+# 选项页面
+sodium-extra.option.animations=动画
+sodium-extra.option.details=细节
+sodium-extra.option.render=显示
+sodium-extra.option.extras=其他
+
+# 动画选项
+sodium-extra.option.animations_all.tooltip=处理全部动画。
+sodium-extra.option.animate_water.tooltip=处理水动画。
+sodium-extra.option.animate_lava.tooltip=处理熔岩动画。
+sodium-extra.option.animate_fire.tooltip=处理火焰动画。
+sodium-extra.option.animate_portal.tooltip=处理传送门动画。
+sodium-extra.option.block_animations=方块动画
+sodium-extra.option.block_animations.tooltip=处理方块动画。
+
+# 粒子选项
+sodium-extra.option.particles_all.tooltip=处理全部粒子效果。
+sodium-extra.option.rain_splash.tooltip=渲染雨水飞溅粒子。
+sodium-extra.option.block_break.tooltip=处理方块破坏粒子。
+sodium-extra.option.block_breaking.tooltip=处理方块破坏中粒子。
+
+# 细节选项
+sodium-extra.option.sky=天空
+sodium-extra.option.sky.tooltip=渲染天空。
+sodium-extra.option.stars=星星
+sodium-extra.option.stars.tooltip=渲染星星。
+options.total_stars=星星密度
+options.total_stars.tooltip=控制天空中渲染的星星数量。需要重新加载渲染器才能生效。
+sodium-extra.option.rain_snow.tooltip=渲染雨和雪。
+sodium-extra.option.biome_colors=群系颜色
+sodium-extra.option.biome_colors.tooltip=应用基于生物群系的颜色（在适用的情况下）。
+sodium-extra.option.sky_colors=天空颜色
+sodium-extra.option.sky_colors.tooltip=应用基于生物群系的天空颜色。
+options.void_fog=虚空雾
+options.void_fog.tooltip=若启用，将在世界下方渲染虚空迷雾。
+
+# 渲染选项
+sodium-extra.option.fog_type.atmospheric=大气迷雾
+sodium-extra.option.fog_type.atmospheric.tooltip=控制由大气和天气引起的迷雾。
+sodium-extra.option.fog_start=迷雾起始点
+sodium-extra.option.fog_start.tooltip=控制地形迷雾相对于玩家的起始距离。
+sodium-extra.option.fog_distance=雾距离
+sodium-extra.option.fog_distance.tooltip=以区块为单位控制雾渲染距离。0 = 默认（使用渲染距离）。
+sodium-extra.option.prevent_shaders=禁止着色器
+sodium-extra.option.prevent_shaders.tooltip=禁止加载任何类型的着色器（例如蜘蛛的旁观视角中的扭曲效果）。
+celeritasextra.option.clouds.tooltip=若启用，将渲染云。
+celeritasextra.option.modern_clouds=现代云
+celeritasextra.option.modern_clouds.tooltip=使用现有渲染器显示 Minecraft 1.21.6 的云纹理，由 AssetMover 2.5 下载。保留云高度、渲染距离和大小设置。启用时覆盖资源包中的云纹理。应用此选项时会重新加载资源。
+sodium-extra.option.cloud_height=云层高度
+sodium-extra.option.cloud_height.tooltip=控制渲染云层的高度。
+sodium-extra.option.cloud_distance=云层距离
+sodium-extra.option.cloud_distance.tooltip=以区块为单位控制云渲染距离。0 = 默认（使用游戏渲染距离）。
+options.cloud_scale=云比例
+options.cloud_scale.tooltip=控制云的大小，范围为 0.25 倍至 4.00 倍；1.00 倍为原版默认值。
+options.mode_cloud_translucency=云透明度
+options.mode_cloud_translucency.tooltip=控制云变为半透明的时机。默认：基于云高度。始终：始终半透明。从不：始终不透明。
+celeritasextra.option.cloud_translucency.default=默认
+celeritasextra.option.cloud_translucency.always=始终
+celeritasextra.option.cloud_translucency.never=从不
+sodium-extra.option.light_updates=光照更新
+sodium-extra.option.light_updates.tooltip=处理光照更新。若禁用，可能会导致新区块的光照不正确。只有在了解其影响的情况下才能禁用。
+sodium-extra.option.item_frames.tooltip=渲染物品展示框。
+moreculling.config.option.itemFrameLODRange=展示框多层次细节范围
+moreculling.config.option.itemFrameLODRange.tooltip=超过此距离（方块）后，普通物品省略侧面并保留正面。地图和 3D 方块保持显示。0 = 关闭。 默认值：3 格。
+sodium-extra.option.armor_stands.tooltip=渲染盔甲架。
+sodium-extra.option.paintings.tooltip=渲染画。
+sodium-extra.option.piston.tooltip=渲染活塞伸缩动画。
+sodium-extra.option.beacon_beam=信标光柱
+sodium-extra.option.beacon_beam.tooltip=渲染信标光柱。
+sodium-extra.option.limit_beacon_beam_height=限制信标光柱高度
+sodium-extra.option.limit_beacon_beam_height.tooltip=只渲染信标光柱在世界最大建筑高度以下的部分。
+sodium-extra.option.enchanting_table_book=附魔台上的书
+sodium-extra.option.enchanting_table_book.tooltip=渲染附魔台上的书。
+sodium-extra.option.player_name_tag=玩家名称标签
+sodium-extra.option.player_name_tag.tooltip=显示玩家名称标签。
+sodium-extra.option.item_frame_name_tag=物品展示框名称标签
+sodium-extra.option.item_frame_name_tag.tooltip=显示物品展示框名称标签。
+
+# 额外选项
+sodium-extra.option.show_fps=显示FPS
+sodium-extra.option.show_fps.tooltip=在叠加层上显示当前FPS。
+sodium-extra.option.show_fps_extended=显示FPS拓展
+sodium-extra.option.show_fps_extended.tooltip=若启用，除当前 FPS 外，还会显示平均、1%% Low 和 0.1%% Low FPS。
+sodium-extra.option.show_coordinates=显示坐标
+sodium-extra.option.show_coordinates.tooltip=在叠加层上显示坐标。
+celeritasextra.option.show_memory=内存使用情况
+celeritasextra.option.show_memory.tooltip=显示 JVM 堆内存使用率和已用/最大容量（MiB）。
+celeritasextra.option.ignore_reduced_debug_info=忽略精简调试信息
+celeritasextra.option.ignore_reduced_debug_info.tooltip=若启用，即使精简调试信息处于活动状态（例如在启用 reducedDebugInfo 游戏规则的服务器上），也会显示坐标。
+sodium-extra.option.overlay_corner=叠加层位置
+sodium-extra.option.overlay_corner.tooltip=选择 FPS、坐标和内存使用量界面显示的屏幕角落。
+sodium-extra.option.text_contrast=文本对比度
+sodium-extra.option.text_contrast.tooltip=调整界面文字的对比度。无：纯白色文字。背景：为文字渲染调试菜单样式的背景。阴影：带阴影的白色文字。
+celeritasextra.option.vsync.tooltip=控制垂直同步模式。关闭：禁用垂直同步，可能导致画面撕裂。开启：标准垂直同步，将帧率限制为刷新率。自适应：帧率高于刷新率时启用，低于时禁用以减少卡顿。仅在GPU驱动支持时可用。
+sodium.extras.options.screen.title=全屏模式
+sodium.extras.options.screen.desc=窗口化：标准窗口模式。无边框：无独占模式的全屏，便于Alt+Tab和多显示器切换。全屏：独占全屏模式。
+sodium.extras.options.screen.windowed=窗口化
+sodium.extras.options.screen.borderless=无边框
+celeritasextra.option.mod_name_tooltip=模组名称提示
+celeritasextra.option.mod_name_tooltip.tooltip=在每个物品提示框底部显示其来源模组的名称。
+sodium-extra.option.steady_debug_hud=稳固调试界面
+sodium-extra.option.steady_debug_hud.tooltip=按照“稳固调试界面刷新间隔”设置的固定间隔来刷新调试界面。
+sodium-extra.option.steady_debug_hud_refresh_interval=稳固调试界面刷新间隔
+sodium-extra.option.steady_debug_hud_refresh_interval.tooltip=设置调试界面刷新的时间间隔（以刻为单位）。
+sodium-extra.option.toasts=弹窗提示
+sodium-extra.option.toasts.tooltip=显示完成进度或解锁新配方的弹窗。
+sodium-extra.option.advancement_toast=进度弹窗提示
+sodium-extra.option.advancement_toast.tooltip=显示完成进度的弹窗。
+sodium-extra.option.recipe_toast=配方弹窗提示
+sodium-extra.option.recipe_toast.tooltip=显示解锁新配方的弹窗。
+sodium-extra.option.tutorial_toast=教程弹窗提示
+sodium-extra.option.tutorial_toast.tooltip=显示教学提示的弹窗。
+sodium-extra.option.system_toast=系统弹窗提示
+sodium-extra.option.system_toast.tooltip=显示系统弹窗。
+
+# 界面位置选项
+sodium-extra.option.overlay_corner.top_left=左上
+sodium-extra.option.overlay_corner.top_right=右上
+sodium-extra.option.overlay_corner.bottom_left=左下
+sodium-extra.option.overlay_corner.bottom_right=右下
+
+# 文字对比度选项
+sodium-extra.option.text_contrast.none=无
+sodium-extra.option.text_contrast.background=背景
+sodium-extra.option.text_contrast.shadow=阴影
+
+# 垂直同步选项
+sodium-extra.option.use_adaptive_sync.name=自适应
+
+# 界面文本
+sodium-extra.overlay.fps=%s FPS
+sodium-extra.overlay.fps_extended=(平均 %s / 1%%最低 %s / 0.1%%最低 %s)
+sodium-extra.overlay.coordinates=X: %s, Y: %s, Z: %s
+celeritasextra.overlay.memory=内存: %s%% (%s / %s MiB)
+sodium-extra.overlay.light_updates=光照更新已禁用
+
+sodium-extra.option.sun=太阳
+sodium-extra.option.sun.tooltip=渲染太阳。
+sodium-extra.option.moon=月亮
+sodium-extra.option.moon.tooltip=渲染月亮。
+moreculling.config.option.signTextCulling=告示牌文本剔除
+moreculling.config.option.signTextCulling.tooltip=跳过背面的告示牌文字。编辑时和靠近平面时保持显示。
+moreculling.config.option.itemFrameMapCulling=展示框地图剔除
+moreculling.config.option.itemFrameMapCulling.tooltip=跳过从背面看到的物品展示框地图。正面不受距离影响。
+celeritasextra.option.entity_render_distance=实体渲染距离
+celeritasextra.option.entity_render_distance.tooltip=以方块为单位限制实体渲染距离。0 保持原版。可在配置文件中设置排除类。
+celeritasextra.option.tile_entity_render_distance=方块实体渲染距离
+celeritasextra.option.tile_entity_render_distance.tooltip=限制特殊方块渲染器的距离。0 保持原版。默认排除信标，可在配置文件中添加排除类。
+celeritasextra.option.inactive_fps_limit=后台 FPS 上限
+celeritasextra.option.inactive_fps_limit.tooltip=窗口失去焦点时限制绘制 FPS。0 为关闭。客户端 Tick 和网络处理保持至少 20 Hz。
+celeritasextra.option.minimized_fps_limit=最小化 FPS 上限
+celeritasextra.option.minimized_fps_limit.tooltip=最小化时限制绘制 FPS。0 使用后台设置。
+celeritasextra.option.dimension_fog_override=覆盖雾设置: %s
+celeritasextra.option.dimension_fog_override.tooltip=为该维度使用独立的环境雾设置。禁用时继承全局设置。保留失明、水和熔岩雾。
+celeritasextra.option.particle_spawn_percentage.tooltip=设置 %s 的生成率。0%% 关闭，100%% 保留所有粒子。
+
+rso.search_bar_empty=搜索选项……
+celeritasextra.search.results=%s 项结果
+celeritasextra.search.no_results=没有匹配的设置
+sodium-extra.units.blocks=%s 方块
+sodium-extra.units.ticks=%s刻
+options.dimensions.minecraft.overworld=主世界
+options.dimensions.minecraft.the_nether=下界
+options.dimensions.minecraft.the_end=末地
+
+# Purpose-specific page categories
+celeritasextra.option.page.sky_weather=天空、天气与颜色
+celeritasextra.option.page.clouds=云
+celeritasextra.option.page.fog=雾
+celeritasextra.option.page.dimension_fog=维度雾设置
+celeritasextra.option.page.entities=实体
+celeritasextra.option.page.block_rendering=方块渲染
+celeritasextra.option.page.overlay=HUD 与界面
+celeritasextra.option.menu_fps_limit=菜单帧率上限
+celeritasextra.option.menu_fps_limit.default=默认（30 FPS）
+celeritasextra.option.menu_fps_limit.tooltip=限制未进入世界时的菜单绘制帧率，例如标题和世界选择界面。0使用原版的30 FPS限制。后台帧率限制也会生效。客户端循环保持至少20 Hz，以处理游戏刻和网络通信。
+
+
+# Forge settings screen (Nothirium)
+celeritasextra.gui.extra_settings=Extra 设置…
+celeritasextra.gui.render_settings=渲染设置
+celeritasextra.gui.misc_settings=其他与 HUD 设置
+celeritasextra.gui.window_settings=窗口与垂直同步
+celeritasextra.gui.particle_classes=粒子类设置
+celeritasextra.gui.fog_override=覆盖全局雾设置
+
+celeritasextra.gui.add_entry=添加
+celeritasextra.gui.entity_exemptions=实体距离限制排除列表
+celeritasextra.gui.tile_entity_exemptions=方块实体距离限制排除列表
+
+celeritasextra.option.item_vertex_cache=静态物品顶点缓存（实验性）
+celeritasextra.option.item_vertex_cache.tooltip=实验功能（默认开启）：使用 GPU 顶点缓冲区绘制受支持的静态物品。其他绘制路径使用 CPU 顶点缓存或常规绘制。保留 Forge 光照和物品展示框 LOD。存在 Iris 或渲染器内置物品缓存时停用。最多 256 项，CPU 与 GPU 顶点数据合计不超过 4 MiB。
+
+celeritasextra.option_action.undo=撤销此项更改
+celeritasextra.option_action.reset=恢复默认值
+celeritasextra.search.results_page=搜索结果
+celeritasextra.option.item_frame_three_faces=三面展示框剔除
+celeritasextra.option.item_frame_three_faces.tooltip=实验性功能：在指定距离外使用 MoreCulling 的三方向面选择。默认开启，起始距离为 4 格。斜向旋转的展示框和带旋转变换的模型不使用此分支。阴影通道保持正常渲染。
+celeritasextra.option.item_frame_three_face_distance=三面展示框剔除范围
+celeritasextra.option.item_frame_three_face_distance.tooltip=开始剔除物品展示框内方块面的最小距离（方块）。
+
+celeritasextra.option.rain_snow_culling=雨雪剔除
+celeritasextra.option.rain_snow_culling.tooltip=跳过摄像机视野外的雨雪柱。自定义天气渲染器和阴影通道保持正常渲染。
+celeritasextra.option.show_memory_extended=内存使用扩展
+celeritasextra.option.show_memory_extended.tooltip=在百分比下方显示已用和最大堆内存（MiB）。
+celeritasextra.option.show_local_time=当地时间
+celeritasextra.option.show_local_time.tooltip=显示设备的当前本地时间。
+celeritasextra.option.use_12_hour_clock=使用12小时时间
+celeritasextra.option.use_12_hour_clock.tooltip=使用带上午/下午的 12 小时制。
+celeritasextra.option.show_world_day=显示世界天数
+celeritasextra.option.show_world_day.tooltip=按每天 24000 游戏刻显示世界总时长。修改昼夜时间不会改变此值。
+celeritasextra.option.show_session_time=会议时间
+celeritasextra.option.show_session_time.tooltip=显示本次进入世界后的时长，不计暂停时间，退出世界后重置。
+celeritasextra.option.show_entity_count=显示已加载实体数
+celeritasextra.option.show_entity_count.tooltip=显示客户端世界中已加载的实体数量。
+celeritasextra.option.show_rendered_entities=显示渲染的实体
+celeritasextra.option.show_rendered_entities.tooltip=统计每帧提交渲染的唯一实体数量。Forge 的重复通道只计一次，不计阴影通道。
+celeritasextra.option.show_biome=显示生物群系
+celeritasextra.option.show_biome.tooltip=显示当前位置的生物群系。模组生物群系使用注册标识符。
+celeritasextra.option.hud_color.red=红
+celeritasextra.option.hud_color.red.tooltip=此 HUD 行的红色分量，范围 0 至 255。
+celeritasextra.option.hud_color.green=绿
+celeritasextra.option.hud_color.green.tooltip=此 HUD 行的绿色分量，范围 0 至 255。
+celeritasextra.option.hud_color.blue=蓝
+celeritasextra.option.hud_color.blue.tooltip=此 HUD 行的蓝色分量，范围 0 至 255。
+celeritasextra.gui.hud_colors=HUD 文字颜色
+celeritasextra.overlay.memory_percent=内存：%s%%
+celeritasextra.overlay.memory_amount=%s MiB / %s MiB
+celeritasextra.overlay.world_day=世界天数：%s
+celeritasextra.overlay.session_time=%s小时 %s分 %s秒
+celeritasextra.overlay.entity_count=已加载实体：%s
+celeritasextra.overlay.rendered_entities=渲染实体：%s
+celeritasextra.option.replace_search_with_rso=将搜索引擎替换为 RSO
+celeritasextra.option.show_undo_button=显示撤消按钮
+celeritasextra.option.show_undo_button.tooltip=在更改的选项上显示撤消按钮以恢复其应用的值
+celeritasextra.option.show_reset_button=显示重置按钮
+celeritasextra.option.show_reset_button.tooltip=在当前设置与默认设置不同的选项上显示重置为默认设置按钮
+celeritasextra.option.replace_search_with_rso.tooltip=使用 Reese's Sodium Options 搜索，支持按相关度排序和搜索选项说明。禁用后使用 Celeritas 内置搜索。更改在点击“应用”后生效。
+
+# Settings categories and collapsible sections
+celeritasextra.page.sky_clouds=天空与云
+celeritasextra.page.weather_fog=天气与雾
+celeritasextra.page.render_optimization=渲染与优化
+celeritasextra.page.hud=HUD 与信息
+celeritasextra.page.interface=界面与操作
+celeritasextra.group.fps=FPS
+celeritasextra.group.coordinates=坐标
+celeritasextra.group.memory=内存
+celeritasextra.group.time=时间
+celeritasextra.group.world=世界信息
+celeritasextra.group.appearance=外观
+celeritasextra.group.debug=F3 调试信息
+celeritasextra.group.color=%s颜色
+celeritasextra.hud_line.local_time=当地时间
+celeritasextra.hud_line.world_day=世界天数
+celeritasextra.hud_line.session_time=会话时间
+celeritasextra.hud_line.entity_count=已加载实体
+celeritasextra.hud_line.rendered_entities=已渲染实体
+celeritasextra.hud_line.biome=生物群系
+
+celeritasextra.option.use_new_gui=使用新界面
+celeritasextra.option.use_new_gui.tooltip=使用 RSO 风格的新界面替代原版 Celeritas 界面，默认开启。点击应用后生效。搜索引擎可独立选择。

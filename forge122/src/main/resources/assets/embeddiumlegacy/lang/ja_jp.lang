@@ -1,0 +1,266 @@
+# Upstream terminology; descriptions retain Minecraft 1.12.2-specific behavior where needed.
+# Celeritas Extra - 日本語翻訳
+# Based on Embeddium Extra translations
+
+# オプションページ
+sodium-extra.option.animations=アニメーション
+sodium-extra.option.details=詳細
+sodium-extra.option.render=描画
+sodium-extra.option.extras=追加の機能
+
+# アニメーションオプション
+sodium-extra.option.animations_all.tooltip=有効にした場合、すべてのアニメーションの処理は実行されます。
+sodium-extra.option.animate_water.tooltip=有効にした場合、水のアニメーションの処理は実行されます。
+sodium-extra.option.animate_lava.tooltip=有効にした場合、溶岩のアニメーションの処理は実行されます。
+sodium-extra.option.animate_fire.tooltip=有効にした場合、炎のアニメーションの処理は実行されます。
+sodium-extra.option.animate_portal.tooltip=有効にした場合、ネザーポータルのアニメーションの処理は実行されます。
+sodium-extra.option.block_animations=ブロックアニメーション
+sodium-extra.option.block_animations.tooltip=有効にした場合、ブロックアニメーションの処理は実行されます。
+
+# パーティクルオプション
+sodium-extra.option.particles_all.tooltip=有効にした場合、全てのパーティクルの処理は実行されます。
+sodium-extra.option.rain_splash.tooltip=有効にした場合、雨の水しぶきのパーティクルは描画されます。
+sodium-extra.option.block_break.tooltip=有効にした場合、ブロックが破壊されたときのパーティクルの処理は実行されます。
+sodium-extra.option.block_breaking.tooltip=有効にした場合、ブロックが破壊されているときのパーティクルの処理は実行されます。
+
+# 詳細オプション
+sodium-extra.option.sky=空
+sodium-extra.option.sky.tooltip=有効にした場合、空は描画されます。
+sodium-extra.option.stars=星
+sodium-extra.option.stars.tooltip=有効にした場合、星は描画されます。
+options.total_stars=星の密度
+options.total_stars.tooltip=空に描画される星の数を制御します。反映にはレンダラーの再読み込みが必要です。
+sodium-extra.option.rain_snow.tooltip=有効にした場合、雨と雪は描画されます。
+sodium-extra.option.biome_colors=バイオームの色
+sodium-extra.option.biome_colors.tooltip=有効にした場合、バイオームの色はそれぞれのバイオームに基づいて変更されます。
+sodium-extra.option.sky_colors=空の色
+sodium-extra.option.sky_colors.tooltip=有効にした場合、空の色はそれぞれのバイオームに基づいて変更されます。
+options.void_fog=奈落の霧
+options.void_fog.tooltip=奈落の霧の有効、無効を設定します。
+
+# レンダリングオプション
+sodium-extra.option.fog_type.atmospheric=霧
+sodium-extra.option.fog_type.atmospheric.tooltip=有効にした場合、霧は描画されます。
+sodium-extra.option.fog_start=霧の開始地点の倍数
+sodium-extra.option.fog_start.tooltip=Controls how close to the player terrain fog begins.
+sodium-extra.option.fog_distance=霧の距離
+sodium-extra.option.fog_distance.tooltip=霧の描画距離をチャンク単位で制御します。0 = デフォルト（描画距離を使用）。
+sodium-extra.option.prevent_shaders=シェーダー読み込みの防止
+sodium-extra.option.prevent_shaders.tooltip=有効にした場合、あらゆるタイプのバニラのシェーダーがロードされなくなります。具体的には、スペクテイターモードで蜘蛛の視点に乗り移った時の視界の歪みなどです。
+celeritasextra.option.clouds.tooltip=有効にした場合、雲は描画されます。
+celeritasextra.option.modern_clouds=モダンな雲
+celeritasextra.option.modern_clouds.tooltip=既存の描画方式でMinecraft 1.21.6の雲テクスチャを使用します。AssetMover 2.5で画像を取得します。雲の高さ・描画距離・大きさの設定に対応します。有効時はリソースパックの雲テクスチャを上書きします。適用時にリソースを再読み込みします。
+sodium-extra.option.cloud_height=雲の高さ
+sodium-extra.option.cloud_height.tooltip=描画される雲の高さを制御します。
+sodium-extra.option.cloud_distance=雲の距離
+sodium-extra.option.cloud_distance.tooltip=雲の描画距離をチャンク単位で制御します。0 = デフォルト（描画距離を使用）。
+options.cloud_scale=雲の大きさ
+options.cloud_scale.tooltip=雲の大きさを0.25倍～4.00倍で調整します。1.00倍がバニラのデフォルトです。
+options.mode_cloud_translucency=半透明の雲
+options.mode_cloud_translucency.tooltip=雲が半透明になるタイミングを制御します。デフォルト: 雲の高さに基づく。常時: 常に半透明。しない: 常に不透明。
+celeritasextra.option.cloud_translucency.default=デフォルト
+celeritasextra.option.cloud_translucency.always=常時
+celeritasextra.option.cloud_translucency.never=しない
+sodium-extra.option.light_updates=光の状態更新
+sodium-extra.option.light_updates.tooltip=有効にした場合、光の状態更新の処理は実行されます。これを無効にした場合、新しいチャンクを生成したときの光の状態に影響を与える可能性があります。自分が何をしているのかを分かっている場合にのみ、無効にしてください。
+sodium-extra.option.item_frames.tooltip=有効にした場合、額縁は描画されます。
+moreculling.config.option.itemFrameLODRange=額縁のLODの距離
+moreculling.config.option.itemFrameLODRange.tooltip=この距離（ブロック）を超えると、通常アイテムの側面を省略して正面を表示します。地図と3Dブロックは表示を維持します。0 = オフ。 初期値: 3ブロック。
+sodium-extra.option.armor_stands.tooltip=有効にした場合、防具立ては描画されます。
+sodium-extra.option.paintings.tooltip=有効にした場合、絵画は描画されます。
+sodium-extra.option.piston.tooltip=有効にした場合、ピストンの伸びるアニメーションは描画されます。
+sodium-extra.option.beacon_beam=ビーコンのビーム
+sodium-extra.option.beacon_beam.tooltip=有効にした場合、ビーコンのビームは描画されます。
+sodium-extra.option.limit_beacon_beam_height=ビーコンビームの高さを制限
+sodium-extra.option.limit_beacon_beam_height.tooltip=有効にした場合、ビーコンのビームは無限に上に伸びる代わりに、ワールドの高さまでしか描画されません。
+sodium-extra.option.enchanting_table_book=エンチャントテーブルの本
+sodium-extra.option.enchanting_table_book.tooltip=有効にした場合、エンチャントテーブルの本は描画されます。
+sodium-extra.option.player_name_tag=プレイヤーネームタグ
+sodium-extra.option.player_name_tag.tooltip=有効にした場合、プレイヤーのネームタグは表示されます。
+sodium-extra.option.item_frame_name_tag=額縁のネームタグ
+sodium-extra.option.item_frame_name_tag.tooltip=有効にした場合、額縁のネームタグは描画されます。
+
+# 追加オプション
+sodium-extra.option.show_fps=FPSの表示
+sodium-extra.option.show_fps.tooltip=オーバーレイにゲームの現在の FPS を表示します。
+sodium-extra.option.show_fps_extended=FPSの拡張表示
+sodium-extra.option.show_fps_extended.tooltip=オーバーレイのFPSの表示の横に追加の情報 (平均、1%% Low、0.1%% LowのFPS) を表示します。
+sodium-extra.option.show_coordinates=座標の表示
+sodium-extra.option.show_coordinates.tooltip=オーバーレイにプレイヤーの座標を表示します。
+celeritasextra.option.show_memory=メモリ使用量
+celeritasextra.option.show_memory.tooltip=JVMヒープの使用率と使用量/最大容量をMiBで表示します。
+celeritasextra.option.ignore_reduced_debug_info=デバッグ情報制限を無視
+celeritasextra.option.ignore_reduced_debug_info.tooltip=有効にした場合、デバッグ情報が制限されている場合（例：reducedDebugInfoゲームルールが有効なサーバー）でも座標が表示されます。
+sodium-extra.option.overlay_corner=オーバーレイの位置
+sodium-extra.option.overlay_corner.tooltip=オーバーレイ（FPS、座標、メモリ使用量）を描画する位置を指定します。
+sodium-extra.option.text_contrast=文字のコントラスト
+sodium-extra.option.text_contrast.tooltip=オーバーレイの文字のコントラストを調整します。無し: 通常の白い文字。背景: デバッグメニューのように文字の背景を描画します。影: 白い文字に影を付けます。
+celeritasextra.option.vsync.tooltip=垂直同期のモードを制御します。オフ: 垂直同期を無効にします。画面のティアリングが発生する場合があります。オン: 標準の垂直同期。FPSをモニターのリフレッシュレートに制限します。アダプティブ: FPSがリフレッシュレートを上回る場合に垂直同期を有効にし、下回る場合に無効にしてカクつきを軽減します。GPUドライバーがサポートしている場合のみ利用可能です。
+sodium.extras.options.screen.title=スクリーンモード
+sodium.extras.options.screen.desc=ウィンドウ: 通常のウィンドウモード。ボーダーレス: 排他制御なしのフルスクリーン。Alt+Tabやマルチモニターの切り替えが容易。フルスクリーン: 排他フルスクリーンモード。
+sodium.extras.options.screen.windowed=ウィンドウ
+sodium.extras.options.screen.borderless=ボーダーレス
+celeritasextra.option.mod_name_tooltip=MOD名ツールチップ
+celeritasextra.option.mod_name_tooltip.tooltip=各アイテムのツールチップの一番下に、そのアイテムの提供元MOD名を表示します。
+sodium-extra.option.steady_debug_hud=安定したデバック画面
+sodium-extra.option.steady_debug_hud.tooltip=有効にした場合、デバック画面は安定したデバック画面の更新間隔によって設定された一定量のティックで更新されます。
+sodium-extra.option.steady_debug_hud_refresh_interval=安定したデバック画面の更新間隔
+sodium-extra.option.steady_debug_hud_refresh_interval.tooltip=デバック画面の更新間隔をティックで調整します。
+sodium-extra.option.toasts=ポップアップメッセージ
+sodium-extra.option.toasts.tooltip=有効にした場合、レシピと進捗のポップアップは表示されます。
+sodium-extra.option.advancement_toast=進捗の通知
+sodium-extra.option.advancement_toast.tooltip=有効にした場合、進捗のポップアップは表示されます。
+sodium-extra.option.recipe_toast=レシピの通知
+sodium-extra.option.recipe_toast.tooltip=有効にした場合、レシピのポップアップは表示されます。
+sodium-extra.option.tutorial_toast=チュートリアルの通知
+sodium-extra.option.tutorial_toast.tooltip=有効にした場合チュートリアルのポップアップは表示されます。
+sodium-extra.option.system_toast=システムの通知
+sodium-extra.option.system_toast.tooltip=有効にした場合、システムのポップアップは表示されます。
+
+# オーバーレイ位置オプション
+sodium-extra.option.overlay_corner.top_left=左上
+sodium-extra.option.overlay_corner.top_right=右上
+sodium-extra.option.overlay_corner.bottom_left=左下
+sodium-extra.option.overlay_corner.bottom_right=右下
+
+# テキストコントラストオプション
+sodium-extra.option.text_contrast.none=無し
+sodium-extra.option.text_contrast.background=背景
+sodium-extra.option.text_contrast.shadow=影
+
+# 垂直同期オプション
+sodium-extra.option.use_adaptive_sync.name=アダプティブ
+
+# オーバーレイテキスト
+sodium-extra.overlay.fps=%s FPS
+sodium-extra.overlay.fps_extended=(平均 %s / 1%% Low %s / 0.1%% Low %s)
+sodium-extra.overlay.coordinates=X: %s, Y: %s, Z: %s
+celeritasextra.overlay.memory=メモリ: %s%% (%s / %s MiB)
+sodium-extra.overlay.light_updates=光の状態更新が無効
+
+sodium-extra.option.sun=太陽
+sodium-extra.option.sun.tooltip=月と独立して太陽の表示を切り替えます。
+sodium-extra.option.moon=月
+sodium-extra.option.moon.tooltip=太陽と独立して月の表示を切り替えます。
+moreculling.config.option.signTextCulling=看板の文字のカリング
+moreculling.config.option.signTextCulling.tooltip=裏側から見た看板の文字描画を省略します。編集中と面の近くでは表示を維持します。
+moreculling.config.option.itemFrameMapCulling=額縁内のマップのカリング
+moreculling.config.option.itemFrameMapCulling.tooltip=裏側から見た額縁内の地図描画を省略します。正面からは距離に関係なく表示します。
+celeritasextra.option.entity_render_distance=エンティティの描画距離
+celeritasextra.option.entity_render_distance.tooltip=エンティティの描画距離をブロック単位で制限します。0は通常の動作です。除外するクラスは設定ファイルで指定できます。
+celeritasextra.option.tile_entity_render_distance=タイルエンティティの描画距離
+celeritasextra.option.tile_entity_render_distance.tooltip=特殊なブロック描画の距離を制限します。0は通常の動作です。ビーコンは既定で除外し、設定ファイルで除外を追加できます。
+celeritasextra.option.inactive_fps_limit=非アクティブ時のFPS上限
+celeritasextra.option.inactive_fps_limit.tooltip=ウィンドウが非アクティブな間の描画FPSを制限します。0はオフです。クライアントのTickと通信は毎秒20回以上維持します。
+celeritasextra.option.minimized_fps_limit=最小化時のFPS上限
+celeritasextra.option.minimized_fps_limit.tooltip=ウィンドウを最小化している間の描画FPSを制限します。0は非アクティブ時の設定を使います。
+celeritasextra.option.dimension_fog_override=Fogの上書き: %s
+celeritasextra.option.dimension_fog_override.tooltip=このディメンション専用の環境Fog設定を使います。無効時は全体設定を使用し、盲目・水・溶岩のFogは維持します。
+celeritasextra.option.particle_spawn_percentage.tooltip=%sの発生率を設定します。0%%はオフ、100%%はすべて発生します。
+
+rso.search_bar_empty=オプションを検索...
+celeritasextra.search.results=%s件
+celeritasextra.search.no_results=一致する設定がありません
+sodium-extra.units.blocks=%sブロック
+sodium-extra.units.ticks=%s ティック
+options.dimensions.minecraft.overworld=オーバーワールド
+options.dimensions.minecraft.the_nether=ネザー
+options.dimensions.minecraft.the_end=ジ・エンド
+
+# Purpose-specific page categories
+celeritasextra.option.page.sky_weather=空・天候・色
+celeritasextra.option.page.clouds=雲
+celeritasextra.option.page.fog=霧
+celeritasextra.option.page.dimension_fog=ディメンション別の霧
+celeritasextra.option.page.entities=エンティティ
+celeritasextra.option.page.block_rendering=ブロック描画
+celeritasextra.option.page.overlay=HUD・表示
+celeritasextra.option.menu_fps_limit=メニュー画面のFPS上限
+celeritasextra.option.menu_fps_limit.default=標準（30 FPS）
+celeritasextra.option.menu_fps_limit.tooltip=タイトルやワールド選択など、ワールドに入っていないメニュー画面の描画FPSを制限します。0はバニラの30 FPS制限を使用します。非アクティブ時・最小化時の制限も適用されます。Tickと通信のためのクライアントループは最低20 Hzを維持します。
+
+
+# Forge settings screen (Nothirium)
+celeritasextra.gui.extra_settings=Extra設定…
+celeritasextra.gui.render_settings=描画設定
+celeritasextra.gui.misc_settings=その他・HUD設定
+celeritasextra.gui.window_settings=ウィンドウ・垂直同期
+celeritasextra.gui.particle_classes=粒子クラス別の設定
+celeritasextra.gui.fog_override=全体の霧設定を上書き
+
+celeritasextra.gui.add_entry=追加
+celeritasextra.gui.entity_exemptions=エンティティ距離制限の除外
+celeritasextra.gui.tile_entity_exemptions=ブロックエンティティ距離制限の除外
+
+celeritasextra.option.item_vertex_cache=静的アイテム頂点キャッシュ（実験的）
+celeritasextra.option.item_vertex_cache.tooltip=実験的機能（初期ON）: 対応する静的アイテムをGPUの頂点バッファから描画します。非対応の描画経路では従来どおり処理します。Forgeのライティングと額縁LODを維持し、Irisやレンダラー内蔵のキャッシュがある場合は無効になります。最大256件・CPUとGPUで合計4 MiBの頂点データ。
+
+celeritasextra.option_action.undo=この変更を取り消す
+celeritasextra.option_action.reset=初期値に戻す
+celeritasextra.search.results_page=検索結果
+celeritasextra.option.item_frame_three_faces=額縁の3面カリング
+celeritasextra.option.item_frame_three_faces.tooltip=実験的機能：指定距離より遠い額縁で、MoreCullingと同じ判定により3方向の面を描画します。初期値はON、適用距離は4ブロックです。斜め45度の額縁や回転したモデルはこの処理の対象外です。シャドウパスは通常描画を維持します。
+celeritasextra.option.item_frame_three_face_distance=額縁の3面カリングの距離
+celeritasextra.option.item_frame_three_face_distance.tooltip=額縁内ブロックの面カリングを適用し始める距離（ブロック単位）。
+
+celeritasextra.option.rain_snow_culling=雨/雪のカリング
+celeritasextra.option.rain_snow_culling.tooltip=カメラの視界外にある雨雪の列の描画を省略します。Mod独自の天候描画とシャドウパスは通常の描画を維持します。
+celeritasextra.option.show_memory_extended=メモリ使用量の詳細を表示
+celeritasextra.option.show_memory_extended.tooltip=使用率の下に、使用量と最大ヒープ容量をMiB単位で表示します。
+celeritasextra.option.show_local_time=現地時間
+celeritasextra.option.show_local_time.tooltip=端末の現在時刻を表示します。
+celeritasextra.option.use_12_hour_clock=12時間表記
+celeritasextra.option.use_12_hour_clock.tooltip=現在時刻を午前・午後付きの12時間表記で表示します。
+celeritasextra.option.show_world_day=ワールドの経過日数を表示
+celeritasextra.option.show_world_day.tooltip=ワールドの総経過時間を24000ティックごとの日数として表示します。時刻変更コマンドでは変化しません。
+celeritasextra.option.show_session_time=セッション時間
+celeritasextra.option.show_session_time.tooltip=今回ワールドに入ってからの時間を表示します。一時停止中は加算せず、ワールドから退出するとリセットします。
+celeritasextra.option.show_entity_count=読み込み済みエンティティ数を表示
+celeritasextra.option.show_entity_count.tooltip=クライアント側で読み込まれているエンティティの数を表示します。
+celeritasextra.option.show_rendered_entities=レンダリングされたエンティティを表示
+celeritasextra.option.show_rendered_entities.tooltip=1フレームで描画処理に渡されたエンティティを重複なしで数えます。Forgeの複数パスは1回として数え、シャドウパスは除外します。
+celeritasextra.option.show_biome=バイオームを表示する
+celeritasextra.option.show_biome.tooltip=現在地のバイオームを表示します。Modのバイオームは登録IDで表示します。
+celeritasextra.option.hud_color.red=赤
+celeritasextra.option.hud_color.red.tooltip=このHUD行の赤成分（0～255）を設定します。
+celeritasextra.option.hud_color.green=緑
+celeritasextra.option.hud_color.green.tooltip=このHUD行の緑成分（0～255）を設定します。
+celeritasextra.option.hud_color.blue=青
+celeritasextra.option.hud_color.blue.tooltip=このHUD行の青成分（0～255）を設定します。
+celeritasextra.gui.hud_colors=HUDの文字色
+celeritasextra.overlay.memory_percent=メモリ: %s%%
+celeritasextra.overlay.memory_amount=%s MiB / %s MiB
+celeritasextra.overlay.world_day=経過日数: %s日
+celeritasextra.overlay.session_time=%s時間 %s分 %s秒
+celeritasextra.overlay.entity_count=読み込み済み: %s体
+celeritasextra.overlay.rendered_entities=描画対象: %s体
+celeritasextra.option.replace_search_with_rso=検索エンジンをRSOに置き換える
+celeritasextra.option.show_undo_button=Undoボタンを表示
+celeritasextra.option.show_undo_button.tooltip=未適用の変更がある設定項目にUndoボタンを表示します。画面全体の操作ボタンには影響しません。変更は「適用」または「完了」後に反映されます。
+celeritasextra.option.show_reset_button=初期値に戻すボタンを表示
+celeritasextra.option.show_reset_button.tooltip=初期値と異なる設定項目に、初期値に戻すボタンを表示します。画面全体の操作ボタンには影響しません。変更は「適用」または「完了」後に反映されます。
+celeritasextra.option.replace_search_with_rso.tooltip=関連度順の結果表示と説明文検索に対応したReese's Sodium Options由来の検索を使用します。無効にするとCeleritas標準の検索を使用します。変更は「適用」後に反映されます。
+
+# Settings categories and collapsible sections
+celeritasextra.page.sky_clouds=空・雲
+celeritasextra.page.weather_fog=天候・霧
+celeritasextra.page.render_optimization=描画・最適化
+celeritasextra.page.hud=HUD・情報表示
+celeritasextra.page.interface=画面・操作
+celeritasextra.group.fps=FPS
+celeritasextra.group.coordinates=座標
+celeritasextra.group.memory=メモリ
+celeritasextra.group.time=時間
+celeritasextra.group.world=ワールド情報
+celeritasextra.group.appearance=見た目
+celeritasextra.group.debug=F3デバッグ表示
+celeritasextra.group.color=%sの色
+celeritasextra.hud_line.local_time=現地時間
+celeritasextra.hud_line.world_day=ワールド経過日数
+celeritasextra.hud_line.session_time=セッション時間
+celeritasextra.hud_line.entity_count=読み込み済みエンティティ数
+celeritasextra.hud_line.rendered_entities=描画エンティティ数
+celeritasextra.hud_line.biome=バイオーム
+
+celeritasextra.option.use_new_gui=新しいGUIを使用
+celeritasextra.option.use_new_gui.tooltip=元のCeleritas GUIの代わりに、RSO風の新しいGUIを使用します。初期値は有効です。「適用」後に切り替わります。検索エンジンは別の設定で選択できます。
