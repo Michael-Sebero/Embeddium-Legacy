@@ -175,9 +175,19 @@ public class VintageRenderSectionManager extends RenderSectionManager {
             super(device, renderPassConfiguration, GLStateManagerFogService.INSTANCE, GLStateManagerGlStateService.INSTANCE);
         }
 
+        /** Stands for the shader pack's shadow camera; see {@link #getRenderView()}. */
+        private static final Object SHADOW_VIEW = new Object();
+
         @Override
         public boolean useBlockFaceCulling(){
-            return CeleritasVintage.options().performance.useBlockFaceCulling;
+            // Embeddium Legacy: face culling is relative to the player camera. A shadow map is rendered from the sun, so
+            // culling against the player would drop faces that cast shadows and make them depend on where you stand.
+            return !ShaderModApi.isRenderingShadowPass() && CeleritasVintage.options().performance.useBlockFaceCulling;
+        }
+
+        @Override
+        protected Object getRenderView() {
+            return ShaderModApi.isRenderingShadowPass() ? SHADOW_VIEW : DEFAULT_VIEW;
         }
 
         @Override
