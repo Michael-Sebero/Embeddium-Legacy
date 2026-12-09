@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import org.embeddedt.embeddium.impl.render.chunk.sprite.SpriteTransparencyLevel;
+import com.michaelsebero.embeddiumlegacy.api.shader.ShaderModApi;
 import org.embeddedt.embeddium.impl.texture.MipmapStrategy;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -52,7 +53,10 @@ public abstract class TextureAtlasSpriteMixin implements SpriteExtension, Sprite
         this.embeddium$transparencyLevel = level;
 
         boolean fillHoles = mipLevel > 0 && iconName != null && isBlockTexture(iconName);
-        this.celeritas$mipmapStrategy = fillHoles ? MipmapStrategy.choose(iconName, level) : MipmapStrategy.DEFAULT;
+        // The foliage strategy darkens distant leaves and rescales their alpha for the 0.5 cutoff of Embeddium's own materials.
+        // A shader pack lights the terrain itself and alpha tests at its own (lower) cutoff, so there it would turn distant
+        // canopies into dark opaque blobs; with a shader mod installed leaves are mipmapped the ordinary way instead.
+        this.celeritas$mipmapStrategy = fillHoles && !ShaderModApi.isShaderModPresent() ? MipmapStrategy.choose(iconName, level) : MipmapStrategy.DEFAULT;
 
         if (fillHoles) {
             for (int[][] frame : this.framesTextureData) {
