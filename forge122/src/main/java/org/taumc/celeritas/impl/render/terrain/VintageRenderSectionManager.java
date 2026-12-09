@@ -115,6 +115,21 @@ public class VintageRenderSectionManager extends RenderSectionManager {
 
     @Override
     protected @Nullable ChunkBuilderTask<ChunkBuildOutput> createRebuildTask(RenderSection render, int buildId) {
+        // Embeddium Legacy: a section next to a position with no chunk at all would be meshed against air, drawing every
+        // block on that edge as a wall (water and stone at the horizon). Mods that show terrain past the server's view
+        // distance report positions that have no data yet, and the ring just outside the view has none ever; vanilla
+        // never builds a render chunk beside a missing chunk either. The section is built once the neighbour arrives,
+        // which marks the blocks around it for a rebuild.
+        int chunkX = render.getChunkX();
+        int chunkZ = render.getChunkZ();
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if ((dx != 0 || dz != 0) && this.world.getChunk(chunkX + dx, chunkZ + dz).isEmpty()) {
+                    return null;
+                }
+            }
+        }
+
         ChunkRenderContext context = WorldSlice.prepare(this.world, new SectionPos(render.getChunkX(), render.getChunkY(), render.getChunkZ()), this.sectionCache);
 
         if (context == null) {

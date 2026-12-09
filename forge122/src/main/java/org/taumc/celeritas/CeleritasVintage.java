@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.ModContainer;
 import net.minecraftforge.fml.common.Mod.EventHandler;
 import net.minecraftforge.fml.common.event.FMLConstructionEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -37,6 +38,7 @@ public class CeleritasVintage {
     public static final String OPTION_NAMESPACE = "celeritas";
     private static final Logger LOGGER = LogManager.getLogger("Embeddium Legacy");
     public static String VERSION;
+    private static boolean mipmapDefaultHandled;
     private static final SodiumGameOptions CONFIG = loadConfig();
 
     @EventHandler
@@ -65,6 +67,25 @@ public class CeleritasVintage {
             if (Boolean.getBoolean("embeddiumlegacy.mixinAudit.exit")) {
                 net.minecraftforge.fml.common.FMLCommonHandler.instance().exitJava(0, true);
             }
+        }
+    }
+
+    /**
+     * Mipmaps are off on a first run (see MixinGameSettingsMipmapDefault). GameSettings.saveOptions does nothing while
+     * Forge is still loading, so the first client tick afterwards writes that to options.txt and remembers it.
+     */
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || mipmapDefaultHandled) {
+            return;
+        }
+        mipmapDefaultHandled = true;
+        SodiumGameOptions options = options();
+        if (!options.advanced.hasAppliedMipmapDefault) {
+            Minecraft.getMinecraft().gameSettings.mipmapLevels = 0;
+            options.advanced.hasAppliedMipmapDefault = true;
+            options.save();
+            Minecraft.getMinecraft().gameSettings.saveOptions();
         }
     }
 

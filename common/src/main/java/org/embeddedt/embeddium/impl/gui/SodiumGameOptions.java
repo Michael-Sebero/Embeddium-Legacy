@@ -84,6 +84,8 @@ public class SodiumGameOptions implements OptionStorage<SodiumGameOptions> {
         public boolean enableMemoryTracing = false;
         public boolean useAdvancedStagingBuffers = true;
         public boolean disableIncompatibleModWarnings = false;
+        /** Set once mipmaps have been turned off for a fresh install; after that the player's own choice stands. */
+        public boolean hasAppliedMipmapDefault = false;
 
         public int cpuRenderAheadLimit = 3;
     }
