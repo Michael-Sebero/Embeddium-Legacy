@@ -75,19 +75,23 @@ public class ClonedChunkSection {
             }
         }
 
-        populateBiomeData(x, z, world);
+        populateBiomeData(x, y, z, world);
 
     }
 
-    private void populateBiomeData(int chunkX, int chunkZ, World world) {
+    private void populateBiomeData(int chunkX, int chunkY, int chunkZ, World world) {
         BlockPos.MutableBlockPos biomePos = new BlockPos.MutableBlockPos();
 
         chunkX *= 16;
         chunkZ *= 16;
+        // Embeddium Legacy: sampled in this section rather than at a fixed y=100. Vanilla biomes are the same at every height,
+        // but mods that stack dimensions in one column (OpenTerrainGenerator's dimension layers) give each its own biomes,
+        // and the tints of a section must be those of the layer it is in.
+        int sampleY = (chunkY << 4) + 8;
         // Fill biome data
         for(int z = 0; z < 16; z++) {
             for(int x = 0; x < 16; x++) {
-                biomePos.setPos(chunkX + x, 100, chunkZ + z);
+                biomePos.setPos(chunkX + x, sampleY, chunkZ + z);
                 this.biomeData[((z & 15) << 4) | (x & 15)] = world.getBiome(biomePos);
             }
         }

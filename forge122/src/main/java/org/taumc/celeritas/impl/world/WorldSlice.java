@@ -422,10 +422,17 @@ public class WorldSlice implements CeleritasBlockAccess {
 
     @Override
     public Biome getBiome(BlockPos pos) {
+        // Embeddium Legacy: the biome of the section at the position's height, as ClonedChunkSection now samples each section
+        // at its own height (see there). Upstream read the bottom section of the slice whatever the height.
         int x2 = (pos.getX() - this.baseX) >> 4;
+        int y2 = (pos.getY() - this.baseY) >> 4;
         int z2 = (pos.getZ() - this.baseZ) >> 4;
 
-        ClonedChunkSection section = this.sections[getLocalChunkIndex(x2, z2)];
+        if (x2 < 0 || x2 >= SECTION_LENGTH || y2 < 0 || y2 >= SECTION_LENGTH || z2 < 0 || z2 >= SECTION_LENGTH) {
+            return Biomes.PLAINS;
+        }
+
+        ClonedChunkSection section = this.sections[getLocalSectionIndex(x2, y2, z2)];
 
         if (section != null) {
             return section.getBiomeForNoiseGen(pos.getX() & 15, pos.getZ() & 15);
