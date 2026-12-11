@@ -328,6 +328,21 @@ public class WorldSlice implements CeleritasBlockAccess {
                 [getLocalBlockIndex(relX & 15, relY & 15, relZ & 15)];
     }
 
+    // Embeddium Legacy: SourceChunkAccess
+    @Override
+    public net.minecraft.world.chunk.Chunk getSourceChunk(int chunkX, int chunkZ) {
+        if (this.sections == null) {
+            return null;
+        }
+        int relX = chunkX - (this.baseX >> 4);
+        int relZ = chunkZ - (this.baseZ >> 4);
+        if (relX < 0 || relX >= SECTION_LENGTH || relZ < 0 || relZ >= SECTION_LENGTH) {
+            return null;
+        }
+        ClonedChunkSection section = this.sections[getLocalSectionIndex(relX, NEIGHBOR_CHUNK_RADIUS, relZ)];
+        return section != null ? section.getChunk() : null;
+    }
+
     public IBlockState getBlockStateRelative(int x, int y, int z) {
         // NOTE: Not bounds checked. We assume ChunkRenderRebuildTask is the only function using this
         return this.blockStatesArrays[getLocalSectionIndex(x >> 4, y >> 4, z >> 4)]

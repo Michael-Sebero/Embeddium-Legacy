@@ -10,7 +10,7 @@ public final class CameraTransform {
     // The integer component of the translation vector
     public final int intX, intY, intZ;
 
-    // The fractional component of the translation vector
+    // The fractional component of the translation vector.
     public final float fracX, fracY, fracZ;
 
     // The original transform.

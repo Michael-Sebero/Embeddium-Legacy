@@ -8,6 +8,6 @@ import org.taumc.celeritas.impl.compat.fluidlogged.FluidloggedBlockAccess;
 /**
  * Contains extensions to the vanilla {@link IBlockAccess}.
  */
-public interface CeleritasBlockAccess extends IBlockAccess, FluidloggedBlockAccess {
+public interface CeleritasBlockAccess extends IBlockAccess, FluidloggedBlockAccess, com.michaelsebero.embeddiumlegacy.api.world.SourceChunkAccess {
     int getBlockTint(BlockPos pos, BiomeColorHelper.ColorResolver resolver);
 }

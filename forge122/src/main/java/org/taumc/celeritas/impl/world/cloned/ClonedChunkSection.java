@@ -24,6 +24,8 @@ public class ClonedChunkSection {
 
     private final Short2ObjectMap<TileEntity> blockEntities;
     private final World world;
+    /** Embeddium Legacy: the live chunk, for {@code SourceChunkAccess}. */
+    private final Chunk chunk;
 
     private final ExtendedBlockStorage data;
     @Getter
@@ -47,6 +49,7 @@ public class ClonedChunkSection {
         if (chunk == null) {
             throw new RuntimeException(String.format("Couldn't retrieve chunk at %d, %d", x, z));
         }
+        this.chunk = chunk;
 
         ExtendedBlockStorage section = getChunkSection(chunk, y);
 
@@ -111,6 +114,10 @@ public class ClonedChunkSection {
 
     public TileEntity getBlockEntity(int x, int y, int z) {
         return this.blockEntities.get(packLocal(x, y, z));
+    }
+
+    public Chunk getChunk() {
+        return this.chunk;
     }
 
     public SectionPos getPosition() {

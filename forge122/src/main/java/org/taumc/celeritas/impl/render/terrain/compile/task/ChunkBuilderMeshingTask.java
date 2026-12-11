@@ -80,6 +80,8 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
 
         buildContext.setupTranslation(minX, minY, minZ);
 
+        boolean extraLayers = com.michaelsebero.embeddiumlegacy.api.render.ChunkMeshingHooks.hasLayerPredicates();
+
         try {
             for (int y = minY; y < maxY; y++) {
                 if (cancellationToken.isCancelled()) {
@@ -114,7 +116,8 @@ public class ChunkBuilderMeshingTask extends ChunkBuilderTask<ChunkBuildOutput> 
                         buildContext.beginBlock(blockState, slice, blockPos);
 
                         for (BlockRenderLayer layer : VintageChunkBuildContext.LAYERS) {
-                            if (block.canRenderInLayer(blockState, layer)) {
+                            if (block.canRenderInLayer(blockState, layer)
+                                    || extraLayers && com.michaelsebero.embeddiumlegacy.api.render.ChunkMeshingHooks.extraLayer(layer, slice, blockPos)) {
                                 ForgeHooksClient.setRenderLayer(layer);
                                 // Model rendering is redirected to the fast block renderer by BlockRendererDispatcherMixin
                                 var buffer = buildContext.getBufferForLayer(layer);

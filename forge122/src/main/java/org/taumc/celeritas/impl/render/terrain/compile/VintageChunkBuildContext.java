@@ -75,6 +75,9 @@ public class VintageChunkBuildContext extends ChunkBuildContext {
     private IBlockState currentBlockState;
     private BlockPos currentBlockPos;
     private boolean currentBlockFluid;
+    /** The block's own context while {@link #pushBlockContext} has replaced it; null otherwise. */
+    private IBlockState pushedOverState;
+    private boolean pushedOverFluid;
 
     public VintageChunkBuildContext(WorldClient world, RenderPassConfiguration renderPassConfiguration) {
         super(renderPassConfiguration);
@@ -115,9 +118,52 @@ public class VintageChunkBuildContext extends ChunkBuildContext {
         if (!this.blockContext.isEnabled()) {
             return;
         }
+        if (this.pushedOverState != null) {
+            this.popBlockContext();
+        }
         this.blockContext.end();
+        this.recordVanillaSegments();
+        this.currentBlockState = null;
+        this.currentBlockPos = null;
+    }
 
-        // Anything a vanilla renderer added to a layer's BufferBuilder is only encoded later, so remember whose it was.
+    /**
+     * Attributes what is drawn from now on, at the current block position, to {@code state} (see
+     * {@link com.michaelsebero.embeddiumlegacy.api.shader.VanillaFormatBufferBuilder#pushBlockContext}).
+     */
+    public boolean pushBlockContext(IBlockState state, boolean fluid) {
+        if (!this.blockContext.isEnabled() || this.currentBlockState == null || this.pushedOverState != null) {
+            return false;
+        }
+        this.recordVanillaSegments();
+        this.pushedOverState = this.currentBlockState;
+        this.pushedOverFluid = this.currentBlockFluid;
+        this.switchBlockContext(state, fluid);
+        return true;
+    }
+
+    public void popBlockContext() {
+        if (this.pushedOverState == null) {
+            return;
+        }
+        this.recordVanillaSegments();
+        IBlockState state = this.pushedOverState;
+        this.pushedOverState = null;
+        this.switchBlockContext(state, this.pushedOverFluid);
+    }
+
+    private void switchBlockContext(IBlockState state, boolean fluid) {
+        this.blockContext.end();
+        this.currentBlockState = state;
+        this.currentBlockFluid = fluid;
+        this.blockContext.begin(state, this.currentWorld, this.currentBlockPos, fluid);
+    }
+
+    /**
+     * Anything a vanilla renderer added to a layer's BufferBuilder since the last call is only encoded later, so remember
+     * whose it was (the current context's), and start counting anew.
+     */
+    private void recordVanillaSegments() {
         BlockPos immutablePos = null;
         for (int i = 0; i < LAYERS.length; i++) {
             if (!this.usedWorldRenderers[i]) {
@@ -131,9 +177,8 @@ public class VintageChunkBuildContext extends ChunkBuildContext {
                 }
                 this.vanillaSegments[i].add(new VanillaSegment(before / 4, (after - before) / 4, this.currentBlockState, immutablePos, this.currentBlockFluid));
             }
+            this.vertexCountsAtBlockStart[i] = after;
         }
-        this.currentBlockState = null;
-        this.currentBlockPos = null;
     }
 
     public void setupTranslation(int x, int y, int z) {
@@ -181,6 +226,7 @@ public class VintageChunkBuildContext extends ChunkBuildContext {
         super.cleanup();
         this.worldSlice.reset();
         this.currentWorld = null;
+        this.pushedOverState = null;
         for (var segments : this.vanillaSegments) {
             segments.clear();
         }

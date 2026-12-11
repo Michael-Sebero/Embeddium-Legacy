@@ -18,4 +18,14 @@ public class ChunkBufferBuilder extends BufferBuilder implements com.michaelsebe
         this.context = context;
         this.layer = layer;
     }
+
+    @Override
+    public boolean pushBlockContext(net.minecraft.block.state.IBlockState state, boolean fluid) {
+        return this.context.pushBlockContext(state, fluid);
+    }
+
+    @Override
+    public void popBlockContext() {
+        this.context.popBlockContext();
+    }
 }
