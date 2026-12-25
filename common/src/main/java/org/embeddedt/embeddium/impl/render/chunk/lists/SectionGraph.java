@@ -49,6 +49,10 @@ public final class SectionGraph {
         }
     }
 
+    boolean hasSearchThread() {
+        return this.executor != null;
+    }
+
     SectionLattice getLattice() {
         return this.lattice;
     }

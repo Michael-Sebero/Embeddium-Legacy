@@ -79,6 +79,8 @@ public abstract class RenderSectionManager {
     private final Long2ReferenceMap<RenderSection> sectionByPosition = new Long2ReferenceOpenHashMap<>();
 
     private final ConcurrentLinkedDeque<ChunkJobResult<? extends ChunkTaskOutput>> buildResults = new ConcurrentLinkedDeque<>();
+    private boolean cameraMoved = true;
+
     private final ConcurrentLinkedDeque<Runnable> asyncSubmittedTasks = new ConcurrentLinkedDeque<>();
 
     private final ChunkRenderer chunkRenderer;
@@ -408,7 +410,8 @@ public abstract class RenderSectionManager {
         final var useOcclusionCulling = this.shouldUseOcclusionCulling(viewport, spectator);
 
         this.renderListManager.startGraphUpdate(viewport, frame, this.regions.getRegionIdsLength(),
-                searchDistance, useOcclusionCulling, this.getTargetQueueSize());
+                searchDistance, useOcclusionCulling, this.getTargetQueueSize(), this.cameraMoved);
+        this.cameraMoved = false;
     }
 
     private int getTargetQueueSize() {
@@ -885,14 +888,54 @@ public abstract class RenderSectionManager {
                     section.lastCameraZ = this.cameraPosition.z;
                 }
             } else {
-                var result = new ChunkJobResult.Success<>(new ChunkBuildOutput(section, RenderSection.EMPTY_DATA, Reference2ReferenceMaps.emptyMap(), buildId), -1);
-                this.buildResults.add(result);
-
-                section.setBuildCancellationToken(null);
+                this.addResultWithoutTask(section, buildId);
             }
 
             section.setLastSubmittedId(buildId);
             section.setPendingUpdate(null);
+        }
+    }
+
+    private void addResultWithoutTask(RenderSection section, int buildId) {
+        var result = new ChunkJobResult.Success<>(new ChunkBuildOutput(section, this.getDataWithoutTask(section), Reference2ReferenceMaps.emptyMap(), buildId), -1);
+        this.buildResults.add(result);
+
+        section.setBuildCancellationToken(null);
+    }
+
+    /**
+     * Embeddium Legacy: gives a section known to need no mesh its {@link #getDataWithoutTask} right away. In the queue
+     * it would take one of the few places there are per frame.
+     */
+    protected final void finishWithoutTask(int x, int y, int z) {
+        RenderSection section = this.sectionByPosition.get(PositionUtil.packSection(x, y, z));
+
+        if (section == null || (section.getPendingUpdate() == null && section.getLastSubmittedId() <= section.getLastBuiltId()
+                && this.getDataWithoutTask(section).equals(section.getBuiltContext()))) {
+            return;
+        }
+
+        int buildId = ++this.lastBuildId;
+        this.addResultWithoutTask(section, buildId);
+        section.setLastSubmittedId(buildId);
+        section.setPendingUpdate(null);
+    }
+
+    /** Embeddium Legacy: the result for a section {@link #createRebuildTask} made no task for. */
+    protected BuiltRenderSectionData getDataWithoutTask(RenderSection section) {
+        return RenderSection.EMPTY_DATA;
+    }
+
+    /**
+     * Embeddium Legacy: builds a section again in the order of first builds, nearest first. REBUILD, meant for block
+     * changes, goes ahead of all of those however far away it is, so using it for terrain that arrives in bulk would
+     * leave gaps near the player until the horizon is done.
+     */
+    protected final void scheduleBuildInOrder(int x, int y, int z) {
+        RenderSection section = this.sectionByPosition.get(PositionUtil.packSection(x, y, z));
+
+        if (section != null && section.requestUpdate(ChunkUpdateType.INITIAL_BUILD)) {
+            this.markGraphDirty();
         }
     }
 
@@ -902,6 +945,12 @@ public abstract class RenderSectionManager {
         if(render.getTranslucencySortStates().isEmpty())
             return null;
         return new ChunkBuilderSortTask(render, cameraPosition.x, cameraPosition.y, cameraPosition.z, buildId, render.getTranslucencySortStates(), this.renderPassConfiguration);
+    }
+
+    /** Embeddium Legacy: the view changed, so the next search has to finish within its frame. */
+    public void markCameraMoved() {
+        this.cameraMoved = true;
+        this.markGraphDirty();
     }
 
     public void markGraphDirty() {

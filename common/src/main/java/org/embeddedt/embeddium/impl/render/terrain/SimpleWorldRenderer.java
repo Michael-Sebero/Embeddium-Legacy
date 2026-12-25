@@ -183,7 +183,7 @@ public abstract class SimpleWorldRenderer<WORLD, SECTIONMANAGER extends RenderSe
         boolean dirty = this.lastCameraState == null || !this.lastCameraState.equals(cameraState);
 
         if (dirty) {
-            this.renderSectionManager.markGraphDirty();
+            this.renderSectionManager.markCameraMoved();
             this.lastCameraState = cameraState;
         }
 

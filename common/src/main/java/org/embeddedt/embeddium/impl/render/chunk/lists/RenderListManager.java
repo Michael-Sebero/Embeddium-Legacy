@@ -100,14 +100,18 @@ public class RenderListManager {
     /**
      * Start the terrain search from the camera section. Only valid on the terrain manager.
      */
-    public void startGraphUpdate(Viewport viewport, int frame, int regionIdsLength, float searchDistance, boolean useOcclusionCulling, int targetQueueSize) {
+    public void startGraphUpdate(Viewport viewport, int frame, int regionIdsLength, float searchDistance, boolean useOcclusionCulling, int targetQueueSize, boolean cameraMoved) {
         if (this.shadow) {
             throw new IllegalStateException("startGraphUpdate is for the terrain pass; use startShadowGraphUpdate");
         }
 
         this.lattice.ensureWindowCovers(viewport.getChunkCoord(), searchDistance);
 
-        this.submitSearch(frame, regionIdsLength, targetQueueSize, viewport, visitor ->
+        // Embeddium Legacy: with the camera still, only finished builds are being looked for, and showing those a frame later
+        // makes no difference. Searching for them on this thread every frame costs a lot while a large area fills in.
+        boolean async = this.async || (!cameraMoved && this.graph.hasSearchThread());
+
+        this.submitSearch(async, frame, regionIdsLength, targetQueueSize, viewport, visitor ->
                 this.lattice.findVisible(visitor, viewport, searchDistance, regionIdsLength, useOcclusionCulling, true, frame));
     }
 
@@ -122,13 +126,13 @@ public class RenderListManager {
             throw new IllegalStateException("startShadowGraphUpdate is for the shadow pass; use startGraphUpdate");
         }
 
-        this.submitSearch(frame, regionIdsLength, targetQueueSize, shadowViewport, visitor -> {
+        this.submitSearch(this.async, frame, regionIdsLength, targetQueueSize, shadowViewport, visitor -> {
             this.lattice.ensureWindowCovers(shadowViewport.getChunkCoord(), searchDistance);
             return this.lattice.findShadowVisible(visitor, shadowViewport, searchDistance, regionIdsLength, lightVector, frame);
         });
     }
 
-    private void submitSearch(int frame, int regionIdsLength, int targetQueueSize, Viewport viewport,
+    private void submitSearch(boolean async, int frame, int regionIdsLength, int targetQueueSize, Viewport viewport,
                               Function<VisibleChunkCollector, SectionLattice.VisibilitySnapshot> search) {
         if (this.currentOcclusionFuture != null) {
             throw new IllegalStateException("Occlusion work in progress while trying to submit next task");
@@ -152,9 +156,9 @@ public class RenderListManager {
         };
 
         this.pendingLastUpdatedFrame = frame;
-        this.currentOcclusionFuture = this.graph.submit(occlusionTask, this.async);
+        this.currentOcclusionFuture = this.graph.submit(occlusionTask, async);
 
-        if (!this.async) {
+        if (!async) {
             this.finishPreviousGraphUpdate();
         }
 

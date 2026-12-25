@@ -1,6 +1,7 @@
 package org.taumc.celeritas.impl.render.terrain;
 
 import com.michaelsebero.embeddiumlegacy.api.shader.ShaderModApi;
+import com.michaelsebero.embeddiumlegacy.api.world.ClientChunkApi;
 import lombok.Getter;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.WorldClient;
@@ -9,6 +10,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.chunk.Chunk;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
 import org.embeddedt.embeddium.impl.gl.device.RenderDevice;
+import org.embeddedt.embeddium.impl.render.chunk.occlusion.VisibilityEncoding;
 import org.embeddedt.embeddium.impl.render.chunk.*;
 import org.embeddedt.embeddium.impl.render.chunk.compile.ChunkBuildOutput;
 import org.embeddedt.embeddium.impl.render.chunk.compile.tasks.ChunkBuilderTask;
@@ -39,6 +41,12 @@ public class VintageRenderSectionManager extends RenderSectionManager {
     private final WorldClient world;
     @Getter
     private final ClonedChunkSectionCache sectionCache;
+
+    private static final BuiltRenderSectionData ENCLOSED_DATA = new BuiltRenderSectionData();
+
+    static {
+        ENCLOSED_DATA.visibilityData = VisibilityEncoding.NULL;
+    }
 
     public VintageRenderSectionManager(RenderPassConfiguration<?> configuration, WorldClient world, int renderDistance, CommandList commandList, int minSection, int maxSection) {
         // A shader mod gets its own render lists for the shadow pass: a shadow map needs sections the player cannot
@@ -115,19 +123,10 @@ public class VintageRenderSectionManager extends RenderSectionManager {
 
     @Override
     protected @Nullable ChunkBuilderTask<ChunkBuildOutput> createRebuildTask(RenderSection render, int buildId) {
-        // Embeddium Legacy: a section next to a position with no chunk at all would be meshed against air, drawing every
-        // block on that edge as a wall (water and stone at the horizon). Mods that show terrain past the server's view
-        // distance report positions that have no data yet, and the ring just outside the view has none ever; vanilla
-        // never builds a render chunk beside a missing chunk either. The section is built once the neighbour arrives,
-        // which marks the blocks around it for a rebuild.
-        int chunkX = render.getChunkX();
-        int chunkZ = render.getChunkZ();
-        for (int dx = -1; dx <= 1; dx++) {
-            for (int dz = -1; dz <= 1; dz++) {
-                if ((dx != 0 || dz != 0) && this.world.getChunk(chunkX + dx, chunkZ + dz).isEmpty()) {
-                    return null;
-                }
-            }
+        // Embeddium Legacy: see getDataWithoutTask and isWaitingForNeighbor.
+        if (ClientChunkApi.isSectionEnclosed(this.world, render.getChunkX(), render.getChunkY(), render.getChunkZ())
+                || this.isWaitingForNeighbor(render.getChunkX(), render.getChunkZ())) {
+            return null;
         }
 
         ChunkRenderContext context = WorldSlice.prepare(this.world, new SectionPos(render.getChunkX(), render.getChunkY(), render.getChunkZ()), this.sectionCache);
@@ -137,6 +136,71 @@ public class VintageRenderSectionManager extends RenderSectionManager {
         }
 
         return new ChunkBuilderMeshingTask(render, context, buildId, this.cameraPosition);
+    }
+
+    /** Embeddium Legacy: solid rock inside solid rock has nothing to draw, but it does block the view. */
+    @Override
+    protected BuiltRenderSectionData getDataWithoutTask(RenderSection section) {
+        return ClientChunkApi.isSectionEnclosed(this.world, section.getChunkX(), section.getChunkY(), section.getChunkZ())
+                ? ENCLOSED_DATA : super.getDataWithoutTask(section);
+    }
+
+    /**
+     * Embeddium Legacy: a section next to a position with no chunk at all would be meshed against air, drawing every
+     * block on that edge as a wall (water and stone at the horizon). Mods that show terrain past the server's view
+     * distance report positions that have no data yet; the sections beside one are left empty until it settles, see
+     * {@link #onChunkSettled}. Next to a position known to stay empty they are built, with the edge closed
+     * (MissingNeighborSection).
+     */
+    private boolean isWaitingForNeighbor(int chunkX, int chunkZ) {
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if ((dx != 0 || dz != 0) && this.world.getChunk(chunkX + dx, chunkZ + dz).isEmpty()
+                        && !ClientChunkApi.isChunkMissing(this.world, chunkX + dx, chunkZ + dz)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private void invalidateColumn(int chunkX, int chunkZ) {
+        // One past either end: slices of the top and bottom sections read those too.
+        for (int y = -1; y <= this.world.getHeight() >> 4; y++) {
+            this.sectionCache.invalidate(chunkX, y, chunkZ);
+        }
+    }
+
+    /** Embeddium Legacy: see {@code ClientChunkApi.rebuildChunk}. */
+    public void rebuildChunk(int chunkX, int chunkZ) {
+        for (int x = chunkX - 1; x <= chunkX + 1; x++) {
+            for (int z = chunkZ - 1; z <= chunkZ + 1; z++) {
+                this.invalidateColumn(x, z);
+            }
+        }
+        this.buildColumn(chunkX, chunkZ);
+    }
+
+    private void buildColumn(int chunkX, int chunkZ) {
+        for (int y = 0; y < this.world.getHeight() >> 4; y++) {
+            if (this.isSectionVisuallyEmpty(chunkX, y, chunkZ) || ClientChunkApi.isSectionEnclosed(this.world, chunkX, y, chunkZ)) {
+                this.finishWithoutTask(chunkX, y, chunkZ); // it may still show what was there before
+            } else {
+                this.scheduleBuildInOrder(chunkX, y, chunkZ);
+            }
+        }
+    }
+
+    /** Embeddium Legacy: see {@code ClientChunkApi.onChunkSettled}. */
+    public void onChunkSettled(int chunkX, int chunkZ) {
+        this.invalidateColumn(chunkX, chunkZ);
+        for (int x = chunkX - 1; x <= chunkX + 1; x++) {
+            for (int z = chunkZ - 1; z <= chunkZ + 1; z++) {
+                if (!this.world.getChunk(x, z).isEmpty() && !this.isWaitingForNeighbor(x, z)) {
+                    this.buildColumn(x, z);
+                }
+            }
+        }
     }
 
     @Override

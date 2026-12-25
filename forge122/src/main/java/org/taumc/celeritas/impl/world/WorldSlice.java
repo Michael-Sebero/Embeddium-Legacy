@@ -1,5 +1,6 @@
 package org.taumc.celeritas.impl.world;
 
+import com.michaelsebero.embeddiumlegacy.render.MissingNeighborSection;
 import git.jbredwards.fluidlogged_api.api.util.FluidState;
 import it.unimi.dsi.fastutil.longs.Long2ReferenceMap;
 import it.unimi.dsi.fastutil.longs.Long2ReferenceOpenHashMap;
@@ -148,6 +149,15 @@ public class WorldSlice implements CeleritasBlockAccess {
 
         for (int chunkX = minChunkX; chunkX <= maxChunkX; chunkX++) {
             for (int chunkZ = minChunkZ; chunkZ <= maxChunkZ; chunkZ++) {
+                // Embeddium Legacy: no chunk there, and none coming (VintageRenderSectionManager.createRebuildTask)
+                if (world.getChunk(chunkX, chunkZ).isEmpty()) {
+                    for (int chunkY = minChunkY; chunkY <= maxChunkY; chunkY++) {
+                        sections[getLocalSectionIndex(chunkX - minChunkX, chunkY - minChunkY, chunkZ - minChunkZ)] =
+                                new MissingNeighborSection(world, chunkX, chunkY, chunkZ, chunkX - origin.x(), chunkZ - origin.z(),
+                                        sectionCache.acquire(origin.x(), chunkY, origin.z()));
+                    }
+                    continue;
+                }
                 for (int chunkY = minChunkY; chunkY <= maxChunkY; chunkY++) {
                     sections[getLocalSectionIndex(chunkX - minChunkX, chunkY - minChunkY, chunkZ - minChunkZ)] =
                             sectionCache.acquire(chunkX, chunkY, chunkZ);

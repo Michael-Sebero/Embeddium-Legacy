@@ -8,7 +8,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
+import net.minecraft.world.WorldProvider;
 import net.minecraft.world.biome.Biome;
+import net.minecraft.world.biome.BiomeProvider;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.NibbleArray;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
@@ -17,10 +19,26 @@ import org.embeddedt.embeddium.impl.util.position.SectionPos;
 import org.taumc.celeritas.impl.compat.fluidlogged.FluidStateStorage;
 import org.taumc.celeritas.impl.compat.fluidlogged.FluidloggedCompat;
 
+import java.lang.reflect.Method;
 import java.util.Map;
 
 public class ClonedChunkSection {
     private static final ExtendedBlockStorage EMPTY_SECTION = new ExtendedBlockStorage(0, false);
+
+    private static final ClassValue<Boolean> PROVIDER_HAS_OWN_BIOMES = new ClassValue<Boolean>() {
+        @Override
+        protected Boolean computeValue(Class<?> provider) {
+            for (Class<?> c = provider; c != null && c != WorldProvider.class; c = c.getSuperclass()) {
+                for (Method method : c.getDeclaredMethods()) {
+                    // Added by Forge, so it has the same name in a release environment.
+                    if (method.getName().equals("getBiomeForCoords")) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+    };
 
     private final Short2ObjectMap<TileEntity> blockEntities;
     private final World world;
@@ -39,7 +57,8 @@ public class ClonedChunkSection {
 
     private final SectionPos sectionPos;
 
-    ClonedChunkSection(World world, int x, int y, int z) {
+    // Embeddium Legacy: protected for MissingNeighborSection
+    protected ClonedChunkSection(World world, int x, int y, int z) {
         this.world = world;
         this.blockEntities = new Short2ObjectOpenHashMap<>();
         this.sectionPos = new SectionPos(x, y, z);
@@ -91,11 +110,16 @@ public class ClonedChunkSection {
         // but mods that stack dimensions in one column (OpenTerrainGenerator's dimension layers) give each its own biomes,
         // and the tints of a section must be those of the layer it is in.
         int sampleY = (chunkY << 4) + 8;
+        // Embeddium Legacy: World.getBiome looks the chunk up twice for each of the 256 blocks. Asking the chunk gives the
+        // same answer unless the dimension has its own idea of biomes.
+        boolean askChunk = !PROVIDER_HAS_OWN_BIOMES.get(world.provider.getClass());
+        BiomeProvider biomeProvider = world.provider.getBiomeProvider();
         // Fill biome data
         for(int z = 0; z < 16; z++) {
             for(int x = 0; x < 16; x++) {
                 biomePos.setPos(chunkX + x, sampleY, chunkZ + z);
-                this.biomeData[((z & 15) << 4) | (x & 15)] = world.getBiome(biomePos);
+                this.biomeData[((z & 15) << 4) | (x & 15)] =
+                        askChunk ? this.chunk.getBiome(biomePos, biomeProvider) : world.getBiome(biomePos);
             }
         }
     }

@@ -63,7 +63,10 @@ public class EntityGatherer {
             return;
         }
         for (ClassInheritanceMultiMap<Entity> map : chunk.getEntityLists()) {
-            map.forEach(addEntity);
+            // Embeddium Legacy: most of a chunk's 16 lists are empty.
+            if (!map.isEmpty()) {
+                map.forEach(addEntity);
+            }
         }
     }
 }

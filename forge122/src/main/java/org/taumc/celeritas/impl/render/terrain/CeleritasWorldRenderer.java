@@ -11,6 +11,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.BlockRenderLayer;
 import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import org.embeddedt.embeddium.impl.gl.device.CommandList;
 import org.embeddedt.embeddium.impl.render.chunk.ChunkRenderMatrices;
@@ -91,6 +92,20 @@ public class CeleritasWorldRenderer extends SimpleWorldRenderer<WorldClient, Vin
         super.drawChunkLayer(renderLayer, x, y, z);
 
         GlStateManager.resetColor();
+    }
+
+    /** Embeddium Legacy: see {@code ClientChunkApi.onChunkSettled}. */
+    public void onChunkSettled(World world, int chunkX, int chunkZ) {
+        if (this.world == world && this.renderSectionManager != null) {
+            this.renderSectionManager.onChunkSettled(chunkX, chunkZ);
+        }
+    }
+
+    /** Embeddium Legacy: see {@code ClientChunkApi.rebuildChunk}. */
+    public void rebuildChunk(World world, int chunkX, int chunkZ) {
+        if (this.world == world && this.renderSectionManager != null) {
+            this.renderSectionManager.rebuildChunk(chunkX, chunkZ);
+        }
     }
 
     public static CameraState captureCameraState(double ticks) {

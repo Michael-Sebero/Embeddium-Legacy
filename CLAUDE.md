@@ -43,3 +43,6 @@ Oculus Legacy. See `README.md` for what differs from upstream.
 - Never read, port or cherry-pick Sodium 0.6+ code, or commits that came from that lineage. Its license is
   incompatible. Do not pull upstream Iris changes that clearly depend on or derive from newer Sodium either.
 - Keep the copyright headers on files that came from Celeritas Extra (Pepelys / Sumire Labs, LGPL-3.0-only).
+
+Use Serena for code navigation and edits. At session start, call initial_instructions, then activate the project at /home/user/Files/GitHub/Embeddium-Legacy.
+Prefer find_symbol, get_symbols_overview and find_referencing_symbols over reading whole files. Read full files only when symbol lookup isn't enough.

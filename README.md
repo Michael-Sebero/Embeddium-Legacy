@@ -46,7 +46,13 @@ with it unchanged. The API is young; expect it to grow as Oculus Legacy exercise
 [Bobby Legacy](https://github.com/Michael-Sebero/Bobby-Legacy). Embeddium Legacy only builds terrain for chunk
 positions reported to it, and its visibility search cannot pass a position that has no render sections, so such a mod
 reports every position it covers (`onChunkAdded`/`onChunkRemoved`) and lists its extra chunks so their entities are
-drawn (`registerExtraChunks`).
+drawn (`registerExtraChunks`). Reporting when a position settles, with a chunk or without one (`onChunkSettled`,
+`isChunkMissing`), gets each chunk built once, when its last neighbour is there, and closes the edges beside gaps.
+`rebuildChunk` builds one chunk again after it or a neighbour was replaced. `isSectionEnclosed` lets it
+name sections with nothing to draw, such as solid rock underground, which are then skipped.
+
+The default render distance is 12. Bobby Legacy brings its own (33); when it is removed, the value it left in
+`options.txt` goes back to 12.
 
 ## Building
 
