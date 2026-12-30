@@ -53,6 +53,9 @@ public class ClonedChunkSection {
 
     private byte[][] lightData;
 
+    /** Embeddium Legacy: for a section the chunk doesn't have, the height each column sees the sky from (z << 4 | x); null if it has it. */
+    private final int[] skyHeights;
+
     private long lastUsedTimestamp = Long.MAX_VALUE;
 
     private final SectionPos sectionPos;
@@ -77,6 +80,7 @@ public class ClonedChunkSection {
         }
 
         this.data = section;
+        this.skyHeights = section == EMPTY_SECTION ? chunk.getHeightMap().clone() : null;
         if (FluidloggedCompat.IS_LOADED) {
             this.fluidData = new FluidStateStorage(chunk, y << 4);
         } else {
@@ -149,6 +153,10 @@ public class ClonedChunkSection {
     }
 
     public int getLightLevel(int x, int y, int z, EnumSkyBlock type) {
+        // Embeddium Legacy: as Chunk.getLightFor has it. An absent section isn't always in the open: a big cave can hold one.
+        if (this.skyHeights != null) {
+            return type == EnumSkyBlock.SKY && this.sectionPos.minY() + y >= this.skyHeights[z << 4 | x] ? type.defaultLightValue : 0;
+        }
         NibbleArray lightArray = type == EnumSkyBlock.BLOCK ? this.data.getBlockLight() : this.data.getSkyLight();
         return lightArray != null ? lightArray.get(x, y, z) : type.defaultLightValue;
     }
